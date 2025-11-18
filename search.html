@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>My Search Engine</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- GOOGLE CUSTOM SEARCH ENGINE SCRIPT (tumhara CSE) -->
+    <script async src="https://cse.google.com/cse.js?cx=950ed056db2c0435c"></script>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f8f9fa;
+            color: #202124;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .page-wrapper {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            width: 100%;
+            padding: 16px 24px;
+            display: flex;
+            justify-content: flex-end;
+            gap: 16px;
+            font-size: 14px;
+        }
+
+        header a {
+            color: #3c4043;
+            text-decoration: none;
+        }
+
+        header a:hover {
+            text-decoration: underline;
+        }
+
+        .main {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+        }
+
+        .search-card {
+            text-align: center;
+            max-width: 600px;
+            width: 100%;
+        }
+
+        .logo-text {
+            font-size: 60px;
+            margin-bottom: 24px;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        /* Google-style colored letters */
+        .g-blue   { color: #4285f4; }
+        .g-red    { color: #ea4335; }
+        .g-yellow { color: #fbbc05; }
+        .g-green  { color: #34a853; }
+
+        .tagline {
+            margin-bottom: 24px;
+            font-size: 14px;
+            color: #5f6368;
+        }
+
+        /* Container around the CSE box */
+        .search-box-wrapper {
+            margin: 0 auto;
+            max-width: 560px;
+        }
+
+        /* Buttons under search box */
+        .buttons {
+            margin-top: 24px;
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .btn {
+            padding: 8px 16px;
+            border-radius: 4px;
+            border: 1px solid #f8f9fa;
+            background: #f8f9fa;
+            font-size: 14px;
+            color: #3c4043;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            border-color: #dadce0;
+            background: #f1f3f4;
+        }
+
+        footer {
+            padding: 12px 24px;
+            border-top: 1px solid #dadce0;
+            font-size: 12px;
+            color: #70757a;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        footer a {
+            color: #70757a;
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* --- Custom styles for Google CSE elements (same page) --- */
+        /* Main search area */
+        .gsc-control-cse {
+            padding: 0 !important;
+            border: none !important;
+            background: transparent !important;
+        }
+
+        /* Search box */
+        .gsc-search-box,
+        table.gsc-search-box {
+            margin: 0 auto !important;
+        }
+
+        .gsc-input-box {
+            border-radius: 999px !important;
+            border: 1px solid #dadce0 !important;
+            box-shadow: none !important;
+        }
+
+        .gsc-input-box:hover {
+            box-shadow: 0 1px 6px rgba(32, 33, 36, 0.28) !important;
+            border-color: transparent !important;
+        }
+
+        input.gsc-input {
+            padding: 8px 12px !important;
+            font-size: 16px !important;
+        }
+
+        input.gsc-search-button,
+        button.gsc-search-button {
+            border-radius: 999px !important;
+            background: #f8f9fa !important;
+            border: 1px solid #dadce0 !important;
+            width: 46px !important;
+            height: 46px !important;
+        }
+
+        /* Results area */
+        .gsc-above-wrapper-area {
+            border: none !important;
+        }
+
+        .gsc-webResult.gsc-result {
+            border-radius: 8px;
+            padding: 8px 12px;
+            margin: 4px 0;
+        }
+
+        .gsc-webResult.gsc-result:hover {
+            background: #f1f3f4;
+        }
+
+        @media (max-width: 600px) {
+            .logo-text {
+                font-size: 44px;
+            }
+            .search-card {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="page-wrapper">
+    <header>
+        <a href="#">About</a>
+        <a href="#">Images</a>
+        <a href="#">Contact</a>
+    </header>
+
+    <main class="main">
+        <div class="search-card">
+            <!-- Logo style text -->
+            <div class="logo-text">
+                <span class="g-blue">G</span>
+                <span class="g-red">o</span>
+                <span class="g-yellow">o</span>
+                <span class="g-blue">g</span>
+                <span class="g-green">l</span>
+                <span class="g-red">e</span>
+            </div>
+
+            <div class="tagline">
+                Aapka apna custom search – powered by Google.
+            </div>
+
+            <!-- SEARCH BOX + RESULTS (Google CSE widget) -->
+            <div class="search-box-wrapper">
+                <div class="gcse-search"></div>
+            </div>
+
+            <div class="buttons">
+                <button class="btn" id="searchBtn">Google Search</button>
+                <button class="btn" id="luckyBtn">I'm Feeling Lucky</button>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div>© 2025 My Search Engine</div>
+        <div>
+            <a href="#">Privacy</a> ·
+            <a href="#">Terms</a> ·
+            <a href="#">Help</a>
+        </div>
+    </footer>
+</div>
+
+<script>
+    // Thoda sa JS: "Google Search" button ko CSE search ke saath link karna
+    // Jab CSE load ho jaye, tab hum uska form access karenge
+    function triggerCseSearch() {
+        var forms = document.getElementsByClassName('gsc-search-box');
+        if (forms.length > 0) {
+            // CSE ka asli search form index 0 par hota hai, usko submit kar do
+            var form = forms[0].getElementsByTagName('form')[0];
+            if (form) form.submit();
+        }
+    }
+
+    document.getElementById('searchBtn').addEventListener('click', function () {
+        triggerCseSearch();
+    });
+
+    // "I'm Feeling Lucky" ko normal search jaisa hi rakha – chaho to custom kare sakte ho
+    document.getElementById('luckyBtn').addEventListener('click', function () {
+        triggerCseSearch();
+    });
+</script>
+</body>
+</html>
